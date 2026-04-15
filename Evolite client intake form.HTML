@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolite Partners — Client Intake Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3c;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light-gray: #f3f4f6;
+    --border: #e5e0d8;
+    --success: #1a5c38;
+    --success-bg: #d4edda;
+    --warning: #7b5800;
+    --warning-bg: #fff3cd;
+    --missing: #7b1818;
+    --missing-bg: #fddede;
+    --discuss: #1f4e79;
+    --discuss-bg: #dbeafe;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: var(--navy);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.03) 40px,
+      rgba(201,168,76,0.03) 41px
+    );
+  }
+
+  .hero-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero p {
+    color: var(--gold-light);
+    font-size: 0.95rem;
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.7;
+  }
+
+  .progress-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    margin-bottom: 0.4rem;
+    font-weight: 300;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .section:hover {
+    box-shadow: 0 4px 24px rgba(15,30,60,0.06);
+  }
+
+  .section-header {
+    background: var(--navy);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.78rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    flex: 1;
+  }
+
+  .section-subtitle {
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+
+  .section-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .badge-urgent { background: #fddede; color: var(--missing); }
+  .badge-strategy { background: var(--discuss-bg); color: var(--discuss); }
+  .badge-complete { background: var(--success-bg); color: var(--success); display: none; }
+
+  .section-chevron {
+    color: var(--gold);
+    font-size: 1rem;
+    transition: transform 0.3s;
+  }
+
+  .section-body {
+    padding: 1.5rem;
+    display: none;
+  }
+
+  .section-body.open { display: block; }
+  .section-chevron.open { transform: rotate(180deg); }
+
+  .field-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .field-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .field-label .req { color: var(--gold); font-size: 0.7rem; }
+  .field-label .discuss-tag {
+    font-size: 0.65rem;
+    background: var(--discuss-bg);
+    color: var(--discuss);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 400;
+  }
+
+  .field-hint {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .field-hint.warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border-left: 3px solid #ffc107;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--navy);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  input.filled { border-color: #c3d9c8; background: #f8fdf9; }
+  input.unknown { border-color: #ffc107; background: #fffdf0; }
+
+  textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .radio-btn {
+    padding: 0.45rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--white);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .radio-btn:hover { border-color: var(--gold); }
+  .radio-btn.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .radio-btn.selected-unsure {
+    background: var(--warning-bg);
+    border-color: #ffc107;
+    color: var(--warning);
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  .flag-box {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .flag-missing {
+    background: var(--missing-bg);
+    color: var(--missing);
+    border-left: 3px solid #e24b4a;
+  }
+
+  .flag-discuss {
+    background: var(--discuss-bg);
+    color: var(--discuss);
+    border-left: 3px solid #378add;
+  }
+
+  .flag-ok {
+    background: var(--success-bg);
+    color: var(--success);
+    border-left: 3px solid #1a5c38;
+  }
+
+  .owner-row {
+    background: var(--light-gray);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+  }
+
+  .owner-row-title {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gray);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .add-btn {
+    background: transparent;
+    border: 1.5px dashed var(--gold);
+    color: var(--gold);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .add-btn:hover { background: rgba(201,168,76,0.06); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.25rem 0;
+  }
+
+  .summary-panel {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .summary-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    color: var(--gold-light);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .flag-list { list-style: none; }
+  .flag-list li {
+    font-size: 0.78rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: var(--gold-light);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .flag-list li:last-child { border-bottom: none; }
+  .flag-list li .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .dot-missing { background: #e24b4a; }
+  .dot-discuss { background: #378add; }
+  .dot-ok { background: #1d9e75; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    margin-top: 1rem;
+  }
+
+  .submit-btn:hover {
+    background: #b8942f;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  .print-output {
+    display: none;
+  }
+
+  @media print {
+    .hero, .summary-panel, .submit-btn { display: none; }
+    .print-output { display: block; }
+    .section-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">Evolite Partners</div>
+  <h1>Client Intake Form</h1>
+  <p>Evolution to Elite starts here. Complete as much as you can — if you don't know something, just select "Not sure" and we will walk you through it together.</p>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Your progress</span>
+      <span id="progress-pct">0% complete</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SUMMARY PANEL -->
+  <div class="summary-panel" id="summary-panel">
+    <div class="summary-title">📋 Your Filing Summary</div>
+    <div class="summary-stats">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-complete">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#e24b4a" id="stat-missing">0</div>
+        <div class="stat-label">Need to Find</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#c9a84c" id="stat-discuss">0</div>
+        <div class="stat-label">We'll Discuss</div>
+      </div>
+    </div>
+    <ul class="flag-list" id="flag-list">
+      <li><span class="dot dot-ok"></span>Fill out the form to see your summary here</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1: FEDERAL EXTENSION -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection('s1')">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Federal Extension — IRS Form 7004</div>
+        <div class="section-subtitle">Needed today to meet the April 15 deadline</div>
+      </div>
+      <span class="section-badge badge-urgent">🔴 Urgent</span>
+      <span class="section-chevron open" id="chevron-s1">▼</span>
+    </div>
+    <div class="section-body open" id="body-s1">
+
+      <div class="field-group">
+        <div class="field-label">Company Legal Name <span class="req">★ Required</span></div>
+        <div class="field-hint">Exactly as registered with the IRS — check your EIN confirmation letter</div>
+        <input type="text" id="legal-name" placeholder="e.g. Acme Holdings Inc." oninput="updateSummary()">
+        <div class="flag-box flag-missing" id="flag-legal-name">⚠ This is required to file your extension. Check your IRS EIN letter or Certificate of Incorporation.</div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">EIN <span class="req">★ Required</span></div>
+          <div class="field-hint">Format: XX-XXXXXXX</div>
+          <input type="text" id="ein" placeholder="12-3456789" oninput="updateSummary()">
+          <div class="flag-box flag-missing" id="flag-ein">⚠ Check your IRS EIN letter, bank account documents, or any prior tax return.</div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Tax Year End Date</div>
+          <div class="field-hint">Most C-Corps: December 31, 2025</div>
+          <input type="text" id="tax-year" placeholder="December 31, 2025" oninput="updateSummary()">
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">Estimated 2025 Tax Liability</div>
+          <div class="field-hint">Your best guess is fine</div>
+          <input type="text" id="tax-liability" placeholder="e.g. $5,000 or Not sure" oninput="updateSummary()">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Tax Payments Made in 2025</div>
+          <div class="field-hint">Estimated payments during the year</div>
+          <input type="text" id="tax-paid" placeholder="e.g. $2,000 or $0" oninput="updateSummary()">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Principal Business Address <span class="req">★ Required</span></div>
+        <input type="text" id="biz-address" placeholder="Street address, City, State, ZIP" oninput="updateSummary()">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: DELAWARE STATE -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection('s2')">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Delaware State Filing — Form 1100-EXT</div>
+        <div class="section-subtitle">Separate from the federal filing — also due today</div>
+      </div>
+      <span class="section-badge badge-urgent">🔴 Urgent</span>
+      <span class="section-chevron" id="chevron-s2">▼</span>
+    </div>
+    <div class="section-body" id="body-s2">
+
+      <div class="field-group">
+        <div class="field-label">Delaware File Number</div>
+        <div class="field-hint">Found on your Certificate of Incorporation or at corp.delaware.gov</div>
+        <input type="text" id="de-file-num" placeholder="e.g. 7654321" oninput="updateSummary()">
+        <div class="flag-box flag-discuss" id="flag-de-file">💬 We'll help you locate this. Go to corp.delaware.gov and search your company name.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Was Delaware Franchise Tax paid by March 1, 2026? <span class="req">★ Important</span></div>
+        <div class="field-hint warning">⚠ Every Delaware C-Corp owes this annually — if unpaid, penalties are already accruing from March 1.</div>
+        <div class="radio-group" id="franchise-group">
+          <button class="radio-btn" onclick="selectRadio('franchise', 'yes', this)">Yes — paid</button>
+          <button class="radio-btn" onclick="selectRadio('franchise', 'no', this)">No — not paid</button>
+          <button class="radio-btn" onclick="selectRadio('franchise', 'unsure', this)">Not sure</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-franchise-no" style="display:none">💬 This will be an urgent item on your strategy call. Shhally will walk you through resolving this — it can often be reduced significantly with the right calculation method.</div>
+        <div class="flag-box flag-discuss" id="flag-franchise-unsure" style="display:none">💬 We'll check this together. Shhally will look up your account on corp.delaware.gov.</div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">Estimated Delaware Tax Liability 2025</div>
+          <input type="text" id="de-tax" placeholder="Approximate or Not sure" oninput="updateSummary()">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Delaware Tax Payments Made 2025</div>
+          <input type="text" id="de-paid" placeholder="e.g. $0" oninput="updateSummary()">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Business in Other States?</div>
+        <div class="radio-group" id="other-states-group">
+          <button class="radio-btn" onclick="selectRadio('other-states', 'de-only', this)">Delaware only</button>
+          <button class="radio-btn" onclick="selectRadio('other-states', 'multi', this)">Multiple states</button>
+          <button class="radio-btn" onclick="selectRadio('other-states', 'unsure', this)">Not sure</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-other-states-multi" style="display:none">💬 Multi-state filings may require additional state extensions. We'll review this together.</div>
+        <input type="text" id="other-states-list" placeholder="List the states, e.g. WA, CA, TX" style="margin-top:0.5rem;display:none" oninput="updateSummary()">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: REGISTERED AGENT -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection('s3')">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Registered Agent Information</div>
+        <div class="section-subtitle">Required by Delaware law — every C-Corp must have one</div>
+      </div>
+      <span class="section-badge badge-strategy">🔵 Strategy</span>
+      <span class="section-chevron" id="chevron-s3">▼</span>
+    </div>
+    <div class="section-body" id="body-s3">
+
+      <div class="field-group">
+        <div class="field-label">Do you currently have a Registered Agent?</div>
+        <div class="field-hint">This is a person or company with a Delaware address who receives legal notices on your behalf</div>
+        <div class="radio-group" id="ra-group">
+          <button class="radio-btn" onclick="selectRadio('ra', 'yes', this); showRAFields(true)">Yes</button>
+          <button class="radio-btn" onclick="selectRadio('ra', 'no', this); showRAFields(false)">No</button>
+          <button class="radio-btn" onclick="selectRadio('ra', 'unsure', this); showRAFields(false)">Not sure</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-ra-no" style="display:none">💬 This is urgent — Evolite Partners can help you appoint a Registered Agent and restore your good standing. Shhally will address this in your strategy meeting.</div>
+        <div class="flag-box flag-discuss" id="flag-ra-unsure" style="display:none">💬 We will check your Delaware standing at corp.delaware.gov. If your RA has lapsed, we will resolve this together.</div>
+      </div>
+
+      <div id="ra-fields" style="display:none">
+        <div class="divider"></div>
+        <div class="two-col">
+          <div class="field-group">
+            <div class="field-label">Registered Agent Name</div>
+            <input type="text" id="ra-name" placeholder="Person or company name" oninput="updateSummary()">
+          </div>
+          <div class="field-group">
+            <div class="field-label">RA Phone / Email</div>
+            <input type="text" id="ra-contact" placeholder="If available" oninput="updateSummary()">
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Registered Agent Address in Delaware</div>
+          <div class="field-hint">Must be a physical Delaware address — not a PO Box</div>
+          <input type="text" id="ra-address" placeholder="Street, City, DE, ZIP" oninput="updateSummary()">
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <div class="field-label">RA Service Renewal Date</div>
+            <input type="text" id="ra-renewal" placeholder="e.g. January 2027" oninput="updateSummary()">
+          </div>
+          <div class="field-group">
+            <div class="field-label">Legal Notices Received via RA?</div>
+            <div class="radio-group" id="ra-notices-group">
+              <button class="radio-btn" onclick="selectRadio('ra-notices', 'no', this)">No</button>
+              <button class="radio-btn" onclick="selectRadio('ra-notices', 'yes', this)">Yes</button>
+            </div>
+            <div class="flag-box flag-discuss" id="flag-ra-notices" style="display:none">💬 Please describe the notice below — this may need urgent attention.</div>
+            <textarea id="ra-notices-detail" placeholder="Describe the notice..." style="margin-top:0.5rem;display:none;min-height:60px"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: BUSINESS & OWNERSHIP -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection('s4')">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Business & Ownership</div>
+        <div class="section-subtitle">Structure and shareholders — critical for tax strategy</div>
+      </div>
+      <span class="section-badge badge-strategy">🔵 Strategy</span>
+      <span class="section-chevron" id="chevron-s4">▼</span>
+    </div>
+    <div class="section-body" id="body-s4">
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">Date Incorporated in Delaware</div>
+          <input type="text" id="inc-date" placeholder="e.g. March 15, 2023" oninput="updateSummary()">
+        </div>
+        <div class="field-group">
+          <div class="field-label">What does your company do?</div>
+          <input type="text" id="biz-desc" placeholder="Brief description" oninput="updateSummary()">
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">Authorized Shares <span class="discuss-tag">Affects franchise tax</span></div>
+          <div class="field-hint">Found in your Certificate of Incorporation</div>
+          <input type="text" id="auth-shares" placeholder="e.g. 10,000,000" oninput="updateSummary()">
+          <div class="flag-box flag-discuss" id="flag-auth-shares">💬 This directly affects your Delaware Franchise Tax amount. We will help you calculate the most favorable method.</div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Issued Shares</div>
+          <div class="field-hint">Shares actually distributed to owners</div>
+          <input type="text" id="issued-shares" placeholder="e.g. 1,000,000" oninput="updateSummary()">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Owners / Shareholders</div>
+        <div class="field-hint">Include everyone with 1%+ ownership</div>
+        <div id="owners-container">
+          <div class="owner-row" id="owner-1">
+            <div class="owner-row-title">Owner #1</div>
+            <div class="two-col">
+              <div class="field-group" style="margin-bottom:0.5rem">
+                <div class="field-label" style="font-size:0.75rem">Full Name</div>
+                <input type="text" placeholder="Full legal name" oninput="updateSummary()">
+              </div>
+              <div class="field-group" style="margin-bottom:0.5rem">
+                <div class="field-label" style="font-size:0.75rem">Ownership %</div>
+                <input type="text" placeholder="e.g. 100%" oninput="updateSummary()">
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field-group" style="margin-bottom:0">
+                <div class="field-label" style="font-size:0.75rem">SSN / EIN</div>
+                <input type="text" placeholder="For tax filing" oninput="updateSummary()">
+              </div>
+              <div class="field-group" style="margin-bottom:0">
+                <div class="field-label" style="font-size:0.75rem">US Citizen?</div>
+                <div class="radio-group">
+                  <button class="radio-btn" style="font-size:0.75rem;padding:0.35rem 0.75rem" onclick="selectRadio('citizen-1','yes',this)">Yes</button>
+                  <button class="radio-btn" style="font-size:0.75rem;padding:0.35rem 0.75rem" onclick="selectRadio('citizen-1','no',this)">No</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addOwner()">+ Add Another Owner</button>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">Number of Employees</div>
+          <input type="text" id="employees" placeholder="Full-time / Part-time" oninput="updateSummary()">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Board of Directors?</div>
+          <div class="radio-group" id="board-group">
+            <button class="radio-btn" onclick="selectRadio('board','yes',this)">Yes</button>
+            <button class="radio-btn" onclick="selectRadio('board','no',this)">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Related Companies or Subsidiaries?</div>
+        <div class="radio-group" id="subsidiaries-group">
+          <button class="radio-btn" onclick="selectRadio('subsidiaries','no',this)">No</button>
+          <button class="radio-btn" onclick="selectRadio('subsidiaries','yes',this)">Yes</button>
+          <button class="radio-btn" onclick="selectRadio('subsidiaries','unsure',this)">Not sure</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-subsidiaries" style="display:none">💬 Multi-entity structures have significant tax strategy implications. Shhally will map this out in your meeting.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 5: FINANCIAL SNAPSHOT -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection('s5')">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Financial Snapshot</div>
+        <div class="section-subtitle">Approximate numbers are fine — just give us a picture</div>
+      </div>
+      <span class="section-badge badge-strategy">🔵 Strategy</span>
+      <span class="section-chevron" id="chevron-s5">▼</span>
+    </div>
+    <div class="section-body" id="body-s5">
+
+      <div class="two-col">
+        <div class="field-group">
+          <div class="field-label">Approximate 2025 Gross Revenue</div>
+          <div class="field-hint">Total income before expenses</div>
+          <input type="text" id="revenue" placeholder="e.g. $150,000" oninput="updateSummary()">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Approximate 2025 Total Expenses</div>
+          <div class="field-hint">Rent, payroll, software, etc.</div>
+          <input type="text" id="expenses" placeholder="e.g. $80,000" oninput="updateSummary()">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Bookkeeping Software?</div>
+        <div class="radio-group" id="books-group">
+          <button class="radio-btn" onclick="selectRadio('books','qb',this)">QuickBooks</button>
+          <button class="radio-btn" onclick="selectRadio('books','xero',this)">Xero</button>
+          <button class="radio-btn" onclick="selectRadio('books','wave',this)">Wave</button>
+          <button class="radio-btn" onclick="selectRadio('books','excel',this)">Excel</button>
+          <button class="radio-btn" onclick="selectRadio('books','none',this)">None</button>
+          <button class="radio-btn" onclick="selectRadio('books','other',this)">Other</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-books-none" style="display:none">💬 No bookkeeping system yet — this is something we will set up as part of your Integration phase in the PRIDE Framework.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Separate Business Bank Account?</div>
+        <div class="radio-group" id="bank-group">
+          <button class="radio-btn" onclick="selectRadio('bank','yes',this)">Yes</button>
+          <button class="radio-btn" onclick="selectRadio('bank','no',this)">No — using personal</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-bank-no" style="display:none">💬 Mixing business and personal funds creates tax and liability risks. Shhally will walk you through separating these properly.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Outstanding IRS or Delaware Notices?</div>
+        <div class="radio-group" id="notices-group">
+          <button class="radio-btn" onclick="selectRadio('notices','no',this)">No</button>
+          <button class="radio-btn" onclick="selectRadio('notices','yes',this)">Yes</button>
+          <button class="radio-btn" onclick="selectRadio('notices','unsure',this)">Not sure</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-notices-yes" style="display:none">💬 Please describe below — IRS notices have deadlines and need immediate review.</div>
+        <textarea id="notices-detail" placeholder="Describe the notice, notice number if available..." style="margin-top:0.5rem;display:none"></textarea>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Prior Delaware Tax Returns Filed?</div>
+        <div class="radio-group" id="prior-returns-group">
+          <button class="radio-btn" onclick="selectRadio('prior-returns','yes',this)">Yes</button>
+          <button class="radio-btn" onclick="selectRadio('prior-returns','no',this)">No — first year</button>
+          <button class="radio-btn" onclick="selectRadio('prior-returns','unsure',this)">Not sure</button>
+        </div>
+        <div class="flag-box flag-discuss" id="flag-prior-no" style="display:none">💬 First year filing — we will make sure everything is set up correctly from the start so there are no issues going forward.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Outstanding Business Loans or Debt?</div>
+        <div class="radio-group" id="debt-group">
+          <button class="radio-btn" onclick="selectRadio('debt','no',this)">No</button>
+          <button class="radio-btn" onclick="selectRadio('debt','yes',this)">Yes</button>
+        </div>
+        <input type="text" id="debt-amount" placeholder="Approximate amount" style="margin-top:0.5rem;display:none" oninput="updateSummary()">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 6: GOALS -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection('s6')">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">Your Goals</div>
+        <div class="section-subtitle">Shhally reads this first — be as honest as you like</div>
+      </div>
+      <span class="section-badge badge-strategy">🔵 Strategy</span>
+      <span class="section-chevron" id="chevron-s6">▼</span>
+    </div>
+    <div class="section-body" id="body-s6">
+
+      <div class="field-group">
+        <div class="field-label">Biggest financial or tax concern right now?</div>
+        <div class="field-hint">Be as specific as you like — the more honest you are, the more Shhally can help</div>
+        <textarea id="concern" placeholder="e.g. I'm not sure how much I owe, I'm worried about penalties, I don't understand my entity structure..." oninput="updateSummary()"></textarea>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">What does success look like in 12 months?</div>
+        <textarea id="success" placeholder="e.g. Pay less in taxes, get organized, expand to 3 states, hire my first employee..." oninput="updateSummary()"></textarea>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Major business changes planned?</div>
+        <div class="field-hint">New partners, expansion, new products, acquisition, exit?</div>
+        <div class="radio-group" id="changes-group">
+          <button class="radio-btn" onclick="selectRadio('changes','no',this)">Nothing planned</button>
+          <button class="radio-btn" onclick="selectRadio('changes','yes',this)">Yes — see below</button>
+        </div>
+        <textarea id="changes-detail" placeholder="Describe what's planned..." style="margin-top:0.5rem;display:none"></textarea>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Worked with a tax strategist before?</div>
+        <div class="radio-group" id="prior-strategist-group">
+          <button class="radio-btn" onclick="selectRadio('prior-strategist','no',this)">No — first time</button>
+          <button class="radio-btn" onclick="selectRadio('prior-strategist','yes',this)">Yes</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">How did you hear about Evolite Partners?</div>
+        <div class="radio-group" id="referral-group">
+          <button class="radio-btn" onclick="selectRadio('referral','referral',this)">Referral</button>
+          <button class="radio-btn" onclick="selectRadio('referral','google',this)">Google</button>
+          <button class="radio-btn" onclick="selectRadio('referral','social',this)">Social Media</button>
+          <button class="radio-btn" onclick="selectRadio('referral','linkedin',this)">LinkedIn</button>
+          <button class="radio-btn" onclick="selectRadio('referral','other',this)">Other</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <button class="submit-btn" onclick="submitForm()">Submit My Information to Evolite Partners →</button>
+
+  <p class="footer-note">
+    Your information is confidential and used only to prepare your filing and strategy review.<br>
+    Questions? Email <strong>onboarding@evolitepartners.com</strong> or call <strong>(253) 266-2499</strong>
+  </p>
+
+</div>
+
+<script>
+let ownerCount = 1;
+const radioValues = {};
+const flags = [];
+
+function toggleSection(id) {
+  const body = document.getElementById('body-' + id);
+  const chevron = document.getElementById('chevron-' + id);
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+function selectRadio(group, value, btn) {
+  document.querySelectorAll(`[onclick*="selectRadio('${group}'"]`).forEach(b => {
+    b.classList.remove('selected', 'selected-unsure');
+  });
+  if (value === 'unsure') {
+    btn.classList.add('selected-unsure');
+  } else {
+    btn.classList.add('selected');
+  }
+  radioValues[group] = value;
+  handleConditional(group, value);
+  updateSummary();
+}
+
+function handleConditional(group, value) {
+  const hide = (id) => { const el = document.getElementById(id); if(el) el.style.display = 'none'; };
+  const show = (id, type='block') => { const el = document.getElementById(id); if(el) el.style.display = type; };
+
+  if (group === 'franchise') {
+    hide('flag-franchise-no'); hide('flag-franchise-unsure');
+    if (value === 'no') show('flag-franchise-no');
+    if (value === 'unsure') show('flag-franchise-unsure');
+  }
+  if (group === 'other-states') {
+    hide('flag-other-states-multi'); hide('other-states-list');
+    if (value === 'multi') { show('flag-other-states-multi'); show('other-states-list'); }
+  }
+  if (group === 'ra') {
+    hide('flag-ra-no'); hide('flag-ra-unsure');
+    if (value === 'no') show('flag-ra-no');
+    if (value === 'unsure') show('flag-ra-unsure');
+  }
+  if (group === 'ra-notices') {
+    hide('flag-ra-notices'); hide('ra-notices-detail');
+    if (value === 'yes') { show('flag-ra-notices'); show('ra-notices-detail'); }
+  }
+  if (group === 'subsidiaries') {
+    hide('flag-subsidiaries');
+    if (value === 'yes') show('flag-subsidiaries');
+  }
+  if (group === 'books') {
+    hide('flag-books-none');
+    if (value === 'none') show('flag-books-none');
+  }
+  if (group === 'bank') {
+    hide('flag-bank-no');
+    if (value === 'no') show('flag-bank-no');
+  }
+  if (group === 'notices') {
+    hide('flag-notices-yes'); hide('notices-detail');
+    if (value === 'yes') { show('flag-notices-yes'); show('notices-detail'); }
+  }
+  if (group === 'prior-returns') {
+    hide('flag-prior-no');
+    if (value === 'no') show('flag-prior-no');
+  }
+  if (group === 'debt') {
+    hide('debt-amount');
+    if (value === 'yes') show('debt-amount');
+  }
+  if (group === 'changes') {
+    hide('changes-detail');
+    if (value === 'yes') show('changes-detail');
+  }
+}
+
+function showRAFields(show) {
+  document.getElementById('ra-fields').style.display = show ? 'block' : 'none';
+}
+
+function addOwner() {
+  ownerCount++;
+  const container = document.getElementById('owners-container');
+  const div = document.createElement('div');
+  div.className = 'owner-row';
+  div.innerHTML = `
+    <div class="owner-row-title">Owner #${ownerCount}</div>
+    <div class="two-col">
+      <div class="field-group" style="margin-bottom:0.5rem">
+        <div class="field-label" style="font-size:0.75rem">Full Name</div>
+        <input type="text" placeholder="Full legal name" oninput="updateSummary()">
+      </div>
+      <div class="field-group" style="margin-bottom:0.5rem">
+        <div class="field-label" style="font-size:0.75rem">Ownership %</div>
+        <input type="text" placeholder="e.g. 50%" oninput="updateSummary()">
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field-group" style="margin-bottom:0">
+        <div class="field-label" style="font-size:0.75rem">SSN / EIN</div>
+        <input type="text" placeholder="For tax filing" oninput="updateSummary()">
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <div class="field-label" style="font-size:0.75rem">US Citizen?</div>
+        <div class="radio-group">
+          <button class="radio-btn" style="font-size:0.75rem;padding:0.35rem 0.75rem" onclick="selectRadio('citizen-${ownerCount}','yes',this)">Yes</button>
+          <button class="radio-btn" style="font-size:0.75rem;padding:0.35rem 0.75rem" onclick="selectRadio('citizen-${ownerCount}','no',this)">No</button>
+        </div>
+      </div>
+    </div>`;
+  container.appendChild(div);
+}
+
+function updateSummary() {
+  const fields = [
+    { id: 'legal-name', label: 'Company legal name', required: true },
+    { id: 'ein', label: 'EIN', required: true },
+    { id: 'biz-address', label: 'Business address', required: true },
+    { id: 'tax-liability', label: 'Estimated tax liability', required: false },
+    { id: 'tax-paid', label: 'Tax payments made 2025', required: false },
+    { id: 'de-file-num', label: 'Delaware File Number', required: false },
+    { id: 'revenue', label: '2025 gross revenue', required: false },
+    { id: 'expenses', label: '2025 total expenses', required: false },
+    { id: 'concern', label: 'Primary concern', required: false },
+    { id: 'success', label: '12-month goals', required: false },
+  ];
+
+  let complete = 0, missing = 0, discuss = 0;
+  const flagItems = [];
+
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (!el) return;
+    const val = el.value.trim();
+    if (val) {
+      complete++;
+    } else if (f.required) {
+      missing++;
+      flagItems.push({ type: 'missing', text: f.label + ' is required to file' });
+    }
+  });
+
+  // Radio-based discuss flags
+  const discussItems = [
+    { group: 'franchise', values: ['no','unsure'], text: 'Delaware Franchise Tax status needs review' },
+    { group: 'ra', values: ['no','unsure'], text: 'Registered Agent status needs to be resolved' },
+    { group: 'books', values: ['none'], text: 'No bookkeeping system — Integration phase priority' },
+    { group: 'bank', values: ['no'], text: 'Business/personal funds mixed — needs separation' },
+    { group: 'notices', values: ['yes'], text: 'Outstanding IRS/state notices require immediate review' },
+    { group: 'prior-returns', values: ['no'], text: 'First-year Delaware filer — we will set this up correctly' },
+    { group: 'subsidiaries', values: ['yes'], text: 'Multi-entity structure — strategy implications to discuss' },
+  ];
+
+  discussItems.forEach(item => {
+    if (radioValues[item.group] && item.values.includes(radioValues[item.group])) {
+      discuss++;
+      flagItems.push({ type: 'discuss', text: item.text });
+    }
+  });
+
+  document.getElementById('stat-complete').textContent = complete;
+  document.getElementById('stat-missing').textContent = missing;
+  document.getElementById('stat-discuss').textContent = discuss;
+
+  const list = document.getElementById('flag-list');
+  if (flagItems.length === 0) {
+    list.innerHTML = '<li><span class="dot dot-ok"></span>Looking good — keep filling out the form</li>';
+  } else {
+    list.innerHTML = flagItems.map(f =>
+      `<li><span class="dot ${f.type === 'missing' ? 'dot-missing' : 'dot-discuss'}"></span>${f.text}</li>`
+    ).join('');
+  }
+
+  // Progress
+  const totalFields = fields.length + 3;
+  const filled = complete + Object.keys(radioValues).length;
+  const pct = Math.min(100, Math.round((filled / totalFields) * 100));
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '% complete';
+}
+
+function submitForm() {
+  const name = document.getElementById('legal-name').value.trim();
+  const ein = document.getElementById('ein').value.trim();
+  const address = document.getElementById('biz-address').value.trim();
+
+  if (!name || !ein || !address) {
+    alert('Please complete the required fields in Part 1 (Company Name, EIN, and Address) before submitting.');
+    document.getElementById('body-s1').classList.add('open');
+    document.getElementById('chevron-s1').classList.add('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const subject = encodeURIComponent('Client Intake Form — ' + name);
+  const concern = document.getElementById('concern').value;
+  const revenue = document.getElementById('revenue').value;
+  const franchise = radioValues['franchise'] || 'Not answered';
+  const ra = radioValues['ra'] || 'Not answered';
+
+  const body = encodeURIComponent(
+    `EVOLITE PARTNERS — CLIENT INTAKE FORM SUBMISSION\n` +
+    `================================================\n\n` +
+    `PART 1 — FEDERAL EXTENSION\n` +
+    `Company Name: ${name}\n` +
+    `EIN: ${document.getElementById('ein').value}\n` +
+    `Tax Year End: ${document.getElementById('tax-year').value}\n` +
+    `Estimated Tax Liability: ${document.getElementById('tax-liability').value}\n` +
+    `Tax Payments Made: ${document.getElementById('tax-paid').value}\n` +
+    `Business Address: ${address}\n\n` +
+    `PART 2 — DELAWARE STATE\n` +
+    `Delaware File #: ${document.getElementById('de-file-num').value}\n` +
+    `Franchise Tax Paid by March 1: ${franchise}\n` +
+    `Delaware Tax Liability: ${document.getElementById('de-tax').value}\n` +
+    `Other States: ${radioValues['other-states'] || 'Not answered'}\n\n` +
+    `PART 3 — REGISTERED AGENT\n` +
+    `Has RA: ${ra}\n` +
+    `RA Name: ${document.getElementById('ra-name') ? document.getElementById('ra-name').value : 'N/A'}\n` +
+    `RA Address: ${document.getElementById('ra-address') ? document.getElementById('ra-address').value : 'N/A'}\n\n` +
+    `PART 4 — BUSINESS\n` +
+    `Incorporated: ${document.getElementById('inc-date').value}\n` +
+    `Description: ${document.getElementById('biz-desc').value}\n` +
+    `Authorized Shares: ${document.getElementById('auth-shares').value}\n` +
+    `Issued Shares: ${document.getElementById('issued-shares').value}\n\n` +
+    `PART 5 — FINANCIAL\n` +
+    `Revenue: ${revenue}\n` +
+    `Expenses: ${document.getElementById('expenses').value}\n` +
+    `Bookkeeping: ${radioValues['books'] || 'Not answered'}\n` +
+    `Separate Bank Account: ${radioValues['bank'] || 'Not answered'}\n` +
+    `IRS Notices: ${radioValues['notices'] || 'Not answered'}\n\n` +
+    `PART 6 — GOALS\n` +
+    `Primary Concern: ${concern}\n` +
+    `12-Month Success: ${document.getElementById('success').value}\n` +
+    `Prior Tax Strategist: ${radioValues['prior-strategist'] || 'Not answered'}\n` +
+    `Referral Source: ${radioValues['referral'] || 'Not answered'}\n`
+  );
+
+  window.location.href = `mailto:onboarding@evolitepartners.com?subject=${subject}&body=${body}`;
+}
+
+updateSummary();
+</script>
+</body>
+</html>
